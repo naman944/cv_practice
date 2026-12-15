@@ -1,0 +1,4 @@
+oxford_pet_data/
+__pycache__/
+.DS_Store
+*.png

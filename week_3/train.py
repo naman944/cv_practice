@@ -45,8 +45,8 @@ def build_loaders(cfg):
 
 def build_optimizer(model,cfg):
     params= [p for p in model.parameters() if p.requires_grad]
-    # return torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
-    return torch.optim.Adam(params, lr=cfg["lr"])
+    return torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    # return torch.optim.Adam(params, lr=cfg["lr"])
 
 def train_one_epoch(model,loader,optimizer,criterion,device):
     # There are two ways to handle BatchNorm with a frozen backbone:

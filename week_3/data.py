@@ -23,7 +23,7 @@ def get_train_transforms():
 
 def get_val_transforms():
     return A.Compose([
-        A.SmallestMaxSize(max_size=256),
+        A.SmallestMaxSize(max_size=232),
         A.CenterCrop(height=224, width=224),
         A.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
         ToTensorV2(),
@@ -54,3 +54,19 @@ class PetDataset(Dataset):
         return img, int(row["label"])
 
 
+def main():
+    # Example usage of the PetDataset class
+    dataset = PetDataset(
+        csv_path="week_3/splits/split.csv",
+        img_dir="oxford_pet_data/oxford-iiit-pet/images",
+        split="train",
+        transform=get_train_transforms(),
+    )
+    print(f"Number of samples in train split: {len(dataset)}")
+    img, label = dataset[0]
+    img = np.array(img)  # Convert tensor to numpy array for inspection
+    print(f"Image shape: {img.shape}, Label: {label}")
+    print(img.dtype)
+
+if __name__ == "__main__":
+    main()

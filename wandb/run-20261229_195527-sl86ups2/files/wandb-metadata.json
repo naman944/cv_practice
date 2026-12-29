@@ -1,0 +1,41 @@
+{
+  "os":  "macOS-27.0.1-arm64-arm-64bit",
+  "python":  "CPython 3.11.13",
+  "startedAt":  "2026-12-29T14:25:27.091645Z",
+  "program":  "/Users/namankumar/Documents/cv_practice/week_3/train.py",
+  "codePath":  "week_3/train.py",
+  "codePathLocal":  "week_3/train.py",
+  "git":  {
+    "remote":  "https://github.com/naman944/cv_practice.git",
+    "commit":  "5afa76f68444e8f7780ed22fff5f1e7b854f4931"
+  },
+  "email":  "namancomk@gmail.com",
+  "root":  "/Users/namankumar/Documents/cv_practice",
+  "host":  "NAMANs-Laptop-3902.local",
+  "executable":  "/opt/miniconda3/envs/ml/bin/python",
+  "cpu_count":  8,
+  "cpu_count_logical":  8,
+  "disk":  {
+    "/":  {
+      "total":  "245107195904",
+      "used":  "185655115776"
+    }
+  },
+  "memory":  {
+    "total":  "8589934592"
+  },
+  "cpu":  {
+    "model":  "Apple M3"
+  },
+  "apple":  {
+    "name":  "Apple M3",
+    "ecpuCores":  4,
+    "pcpuCores":  4,
+    "gpuCores":  8,
+    "memoryGb":  8,
+    "swapTotalBytes":  "5368709120",
+    "ramTotalBytes":  "8589934592",
+    "macModel":  "Mac15,12"
+  },
+  "writerId":  "01a2c231-1838-75a1-86f0-1d6986c9c242"
+}

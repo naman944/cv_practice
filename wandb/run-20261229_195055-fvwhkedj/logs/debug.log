@@ -1,0 +1,18 @@
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_setup.py:_flush():81] Current SDK version is 0.32.0
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_setup.py:_flush():81] Configure stats pid to 40574
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_setup.py:_flush():81] Loading settings from environment variables
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:setup_run_log_directory():746] Logging user logs to /Users/namankumar/Documents/cv_practice/wandb/run-20261229_195055-fvwhkedj/logs/debug.log
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:setup_run_log_directory():747] Logging internal logs to /Users/namankumar/Documents/cv_practice/wandb/run-20261229_195055-fvwhkedj/logs/debug-internal.log
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:init():790] calling init triggers
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:init():795] wandb.init called with sweep_config: {}
+config: {'csv_path': 'week_3/splits/split.csv', 'img_dir': 'oxford_pet_data/oxford-iiit-pet/images', 'num_classes': 37, 'batch_size': 32, 'backbone_lr': 0.0001, 'head_lr': 0.001, 'weight_decay': 0.01, 'lp_epochs': 10, 'epochs': 20, 'num_workers': 2, 'seed': 42, 'weights': 'IMAGENET1K_V2', 'strategy': 'full_ft', '_wandb': {}}
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:init():838] starting backend
+2026-12-29 19:50:55,112 INFO    MainThread:40574 [wandb_init.py:init():853] sending inform_init request
+2026-12-29 19:50:55,119 INFO    MainThread:40574 [wandb_init.py:init():858] backend started and connected
+2026-12-29 19:50:55,121 INFO    MainThread:40574 [wandb_init.py:init():928] updated telemetry
+2026-12-29 19:50:55,159 INFO    MainThread:40574 [wandb_init.py:init():946] communicating run to backend with 90.0 second timeout
+2026-12-29 19:50:55,890 INFO    MainThread:40574 [wandb_run.py:_console_start():2508] atexit reg
+2026-12-29 19:50:55,890 INFO    MainThread:40574 [wandb_run.py:_redirect():2358] redirect: wrap_raw
+2026-12-29 19:50:55,890 INFO    MainThread:40574 [wandb_run.py:_redirect():2427] Wrapping output streams.
+2026-12-29 19:50:55,890 INFO    MainThread:40574 [wandb_run.py:_redirect():2450] Redirects installed.
+2026-12-29 19:50:55,892 INFO    MainThread:40574 [wandb_init.py:init():1013] run started, returning control to user process

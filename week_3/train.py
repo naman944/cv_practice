@@ -14,13 +14,15 @@ CFG = {
     "img_dir": "oxford_pet_data/oxford-iiit-pet/images",
     "num_classes": 37,
     "batch_size": 32,
-    "lr": 1e-3,
+    "backbone_lr": 1e-4,
+    "head_lr": 1e-3,
     "weight_decay": 1e-2,
-    "epochs": 10,
+    "lp_epochs": 10,
+    "epochs": 20,
     "num_workers": 2,
     "seed": 42,
     "weights": "IMAGENET1K_V2",
-    "strategy": "linear_probe",
+    "strategy": "full_ft",
 }
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -43,10 +45,26 @@ def build_loaders(cfg):
     return train_loader, val_loader
 
 
-def build_optimizer(model,cfg):
-    params= [p for p in model.parameters() if p.requires_grad]
-    return torch.optim.AdamW(params, lr=cfg["lr"], weight_decay=cfg["weight_decay"])
-    # return torch.optim.Adam(params, lr=cfg["lr"])
+def build_optimizer_fine_tune(model,CFG):
+    head_param = list(model.backbone.fc.parameters())
+    head_ids = {id(p) for p in head_param}
+    backbone_param=[p for p in model.parameters() if p.requires_grad and id(p) not in head_ids]
+    optim = torch.optim.AdamW(
+        [
+            {"params":backbone_param,"lr":CFG["backbone_lr"]},
+            {"params":head_param,"lr":CFG["head_lr"]}
+        ],
+        weight_decay=CFG["weight_decay"]
+    )
+    return optim
+
+def build_optimizer(model,CFG):
+    optim = torch.optim.AdamW(
+        model.parameters(),
+        lr=CFG["head_lr"],
+        weight_decay=CFG["weight_decay"]
+    )
+    return optim
 
 def train_one_epoch(model,loader,optimizer,criterion,device):
     # There are two ways to handle BatchNorm with a frozen backbone:
@@ -114,13 +132,17 @@ def main():
     set_seed(CFG["seed"])
     train_loader,val_loader=build_loaders(CFG)
     model=petResNet50(num_classes=CFG["num_classes"],freeze_backbone=True).to(device)
-    optimizer=build_optimizer(model,CFG)
     criterion=torch.nn.CrossEntropyLoss()
-
-    wandb.init(project="pet-classification",config=CFG)
+    optimizer=build_optimizer(model,CFG)
+    wandb.init(project="pet-classification",config=CFG , name=f"resnet50_{CFG['strategy']}")
     print(f"Number of trainable parameters: {model.count_required_grad_params()}")
     val_accuracy=0.0
     for epoch in range(CFG["epochs"]):
+        if epoch == CFG["lp_epochs"]:
+            print("fine-tuning the backbone... starting ")
+            model.unfreeze_backbone()
+            optimizer=build_optimizer_fine_tune(model,CFG)
+            print(f"Number of trainable parameters after unfreezing: {model.count_required_grad_params()}")
         start_time=time.time()
         train_loss,train_acc=train_one_epoch(model,train_loader,optimizer,criterion,device)
         val_loss,val_acc=evaluate(model,val_loader,criterion,device)
@@ -132,7 +154,7 @@ def main():
               f"Time: {epoch_time:.2f}s")
         if val_acc>val_accuracy:
             val_accuracy=val_acc
-            torch.save(model.state_dict(),"best_model.pth")
+            torch.save(model.state_dict(),f"best_{CFG['strategy']}.pth")
 
         wandb.log({"epoch": epoch+1,
                    "train_loss": train_loss,
@@ -146,6 +168,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-

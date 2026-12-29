@@ -17,6 +17,10 @@ class petResNet50(nn.Module):
             nn.Linear(in_features,num_classes)
         )
 
+    def unfreeze_backbone(self):
+        for param in self.backbone.parameters():
+            param.requires_grad=True
+    
     def forward(self,x):
         return self.backbone(x)
 

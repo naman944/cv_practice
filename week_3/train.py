@@ -1,6 +1,6 @@
 import torch
 from torch.utils.data import DataLoader
-
+from torch.optim.lr_scheduler import CosineAnnealingLR
 import numpy as np
 import wandb
 import random
@@ -135,6 +135,7 @@ def main():
     criterion=torch.nn.CrossEntropyLoss()
     optimizer=build_optimizer(model,CFG)
     wandb.init(project="pet-classification",config=CFG , name=f"resnet50_{CFG['strategy']}")
+    scheduler = None
     print(f"Number of trainable parameters: {model.count_required_grad_params()}")
     val_accuracy=0.0
     for epoch in range(CFG["epochs"]):
@@ -142,12 +143,15 @@ def main():
             print("fine-tuning the backbone... starting ")
             model.unfreeze_backbone()
             optimizer=build_optimizer_fine_tune(model,CFG)
+            ft_epoch = CFG["epochs"] - CFG["lp_epochs"]
+            scheduler = CosineAnnealingLR(optimizer,T_max=ft_epoch,eta_min=1e-6) # including cosine annealing scheduler for fine-tuning phase 
             print(f"Number of trainable parameters after unfreezing: {model.count_required_grad_params()}")
         start_time=time.time()
         train_loss,train_acc=train_one_epoch(model,train_loader,optimizer,criterion,device)
         val_loss,val_acc=evaluate(model,val_loader,criterion,device)
         epoch_time=time.time()-start_time
-
+        if scheduler is not None:
+            scheduler.step()
         print(f"Epoch [{epoch+1}/{CFG['epochs']}], "
               f"Train Loss: {train_loss:.4f}, Train Acc: {train_acc:.4f}, "
               f"Val Loss: {val_loss:.4f}, Val Acc: {val_acc:.4f}, "
